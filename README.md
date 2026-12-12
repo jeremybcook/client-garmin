@@ -47,6 +47,22 @@ Environment-variable storage and visibility depend on how your system sets it.
 Build and test with `mvn verify`. Maven may use previously cached packages;
 other projects consuming `client-garmin` also need access to these registries.
 
+## Automated builds and releases
+
+GitHub Actions builds and tests on Java 21 and 25 for pushes to `main` and
+pull requests targeting `main`. It uses `GITHUB_TOKEN` to download dependencies
+from GitHub Packages; the token must have access to the other repositories.
+
+To publish a release, set a new three-part numeric version in the POM and push
+it to `main`. After both checks pass, Actions publishes to GitHub Packages and
+creates a tag such as `client-garmin-v0.1.0`. Pull requests do not publish.
+Existing tagged packages are not overwritten. If a package or tag is missing
+or incomplete after a failed release, inspect both before resolving the
+inconsistency and rerunning the job.
+
+If publication succeeded but tagging failed, verify the published artifacts
+and release commit before creating the missing tag for that exact commit.
+
 ## Usage
 
 Garmin requires a personal API key to obtain an access token, and the access

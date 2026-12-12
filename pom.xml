@@ -4,13 +4,18 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.jeremybcook</groupId>
   <artifactId>client-garmin</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>client-garmin</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>21</maven.compiler.source>
-    <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.release>21</maven.compiler.release>
   </properties>
+  <distributionManagement>
+    <repository>
+      <id>github-client-garmin</id>
+      <url>https://maven.pkg.github.com/jeremybcook/client-garmin</url>
+    </repository>
+  </distributionManagement>
   <repositories>
     <repository>
       <id>github-client-http</id>
