@@ -3,14 +3,14 @@
 A Java 21 Maven client for the 28 GET operations in Garmin's
 [Personal API Swagger documentation](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/).
 Each operation has a fluent `Get` builder, and JSON responses are deserialized
-into the documented models in `jbc.client.garmin.model`. Optional parameters
+into the documented models in `io.github.jeremybcook.client.garmin.model`. Optional parameters
 are omitted unless set; date parameters use `YYYY-MM-DD` strings.
 
 Command classes are grouped by Garmin service in lowercase Java packages, such
-as `jbc.client.garmin.activityservice` and `jbc.client.garmin.downloadservice`.
+as `io.github.jeremybcook.client.garmin.activityservice` and `io.github.jeremybcook.client.garmin.downloadservice`.
 Shared models and `Rest` remain in their existing packages.
 
-The project depends on `jbc:client-http:1.0-SNAPSHOT`. Install that project
+The project depends on `io.github.jeremybcook:client-http:1.0-SNAPSHOT`. Install that project
 and its local dependencies into your Maven repository before building with
 `mvn test`.
 
@@ -25,9 +25,9 @@ on the connection:
 
 ```java
 import java.time.Duration;
-import jbc.client.garmin.Garmin;
-import jbc.client.garmin.personalapitokenservice.AccessToken;
-import jbc.client.garmin.weightservice.WeightAll;
+import io.github.jeremybcook.client.garmin.Garmin;
+import io.github.jeremybcook.client.garmin.personalapitokenservice.AccessToken;
+import io.github.jeremybcook.client.garmin.weightservice.WeightAll;
 
 String apiKey = System.getenv("GARMIN_PERSONAL_API_KEY");
 if (apiKey == null || apiKey.isBlank()) {
