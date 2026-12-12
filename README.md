@@ -10,7 +10,7 @@ Command classes are grouped by Garmin service in lowercase Java packages, such
 as `io.github.jeremybcook.client.garmin.activityservice` and `io.github.jeremybcook.client.garmin.downloadservice`.
 Shared models and `Rest` remain in their existing packages.
 
-The project depends on `io.github.jeremybcook:client-http:1.0-SNAPSHOT`. Install that project
+The project depends on `io.github.jeremybcook:client-http:0.1.0`. Install that project
 and its local dependencies into your Maven repository before building with
 `mvn test`.
 
