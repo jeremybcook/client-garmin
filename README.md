@@ -10,9 +10,44 @@ Command classes are grouped by Garmin service in lowercase Java packages, such
 as `io.github.jeremybcook.client.garmin.activityservice` and `io.github.jeremybcook.client.garmin.downloadservice`.
 Shared models and `Rest` remain in their existing packages.
 
-The project depends on `io.github.jeremybcook:client-http:0.1.0`. Install that project
-and its local dependencies into your Maven repository before building with
-`mvn test`.
+## Building
+
+The project downloads `io.github.jeremybcook:client-http:0.1.0` and its
+`nestedbuilder` dependency from GitHub Packages. Authentication is required
+even for public packages. Create a GitHub personal access token **(classic)**
+with `read:packages` and an appropriate expiration; keep it out of source
+control and chat. Set it in the `GITHUB_PACKAGES_TOKEN` environment variable.
+
+Add these server entries to your user Maven settings (`~/.m2/settings.xml`):
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+  <servers>
+    <server>
+      <id>github-client-http</id>
+      <username>jeremybcook</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+    </server>
+    <server>
+      <id>github-java-libraries</id>
+      <username>jeremybcook</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+    </server>
+  </servers>
+</settings>
+```
+
+If settings or a server entry already exist, merge only the missing entries.
+The IDs must match those in the projects' POMs. With Maven 3.10 or later,
+consider restricting each server's credentials to the GitHub Packages origin
+using `repositoryOrigins`; see the
+[Maven settings reference](https://maven.apache.org/settings.html#Server_Repository_Origins).
+Environment-variable storage and visibility depend on how your system sets it.
+
+Build and test with `mvn verify`. Maven may use previously cached packages;
+other projects consuming `client-garmin` also need access to these registries.
+
+## Usage
 
 Garmin requires a personal API key to obtain an access token, and the access
 token to call these endpoints. Obtain a key using Garmin's
